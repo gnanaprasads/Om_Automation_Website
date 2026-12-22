@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -73,6 +72,79 @@ footer h3{color:#fff}footer ul{list-style:none;padding:0}footer a{text-decoratio
 .burger{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--navy);display:none;padding:8px 20px 16px}
 nav.open{display:block}nav ul{flex-direction:column}.nbtn{display:none}.two{grid-template-columns:1fr}}
 .lineup{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#182a41;border:1px solid #2b405b;border-radius:10px;padding:22px}.lineup svg{filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}.card:hover{border-color:var(--gold)}.hero{background:linear-gradient(180deg,#101D2D,#0d1724)}
+/* Professional light theme */
+:root{--navy:#17324d;--silver:#dce4eb;--gold:#bd8740;--light:#f4f6f7;--text:#344252;--r:8px}
+body{background:#fff;color:var(--text)}
+header{background:rgba(255,255,255,.96);color:var(--navy);border-bottom:1px solid #e6eaed;box-shadow:0 3px 14px rgba(23,50,77,.05);backdrop-filter:blur(12px)}
+.logo{color:var(--navy);font-size:1.15rem;letter-spacing:.08em}
+.logo b{color:#bd8740}
+nav a{color:#536273;font-weight:600;transition:color .2s,box-shadow .2s}
+nav a:hover,nav a.on{color:var(--navy);box-shadow:inset 0 -2px #bd8740}
+.burger{color:var(--navy)}
+.nbtn{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{border-radius:5px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{filter:none;transform:translateY(-2px);box-shadow:0 7px 18px rgba(23,50,77,.14)}
+.btn.o{color:var(--navy);border-color:#9baaba}
+.hero{background:#f4f6f7;color:var(--text);padding:76px 0}
+.hero h1{color:var(--navy)}
+.hero p{color:#586777}
+.hero .grid{grid-template-columns:1.05fr .95fr;gap:52px}
+.hero .badge{color:#805a25;background:#fff;border-color:#dbc49f}
+.hero-visual{position:relative;min-height:360px;border-radius:10px;overflow:hidden;background:#dfe5e9;box-shadow:0 20px 50px rgba(23,50,77,.16)}
+.hero-visual img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.hero-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(13,31,49,.62))}
+.visual-caption{position:absolute;z-index:1;left:22px;right:22px;bottom:18px;color:#fff;font-size:.82rem}
+.visual-caption strong{display:block;font-size:1.1rem}
+.lineup{background:#fff;border:1px solid #e4e9ed;border-radius:10px;padding:22px}
+.lineup svg{filter:drop-shadow(0 5px 7px rgba(23,50,77,.16))}
+section{padding:76px 0}
+section h2{letter-spacing:-.025em}
+section h2:after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:12px}
+.cta h2:after{margin-left:auto;margin-right:auto}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:22px}
+.card{border-radius:8px;border-color:#e2e7eb;box-shadow:0 5px 18px rgba(23,50,77,.055);transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-5px);border-color:#d6b77f;box-shadow:0 14px 28px rgba(23,50,77,.12)}
+.card .ph{background:linear-gradient(135deg,#f3f5f6,#dfe5e9);aspect-ratio:4/3}
+.card .body{padding:20px}
+.card h3{margin-bottom:0}
+.list div{border-left-color:var(--gold);background:#f7f8f9;padding:12px 14px;border-radius:0 5px 5px 0}
+.alt{background:#f6f7f8}
+.cta{background:#eaf0f3;color:var(--navy);border-top:1px solid #e0e7eb;border-bottom:1px solid #e0e7eb}
+.cta h2{color:var(--navy)}.cta p{color:#536273}
+footer{background:#f4f6f7;color:#526172;border-top:1px solid #e3e8ec}
+footer h3{color:var(--navy)}
+.copy{border-color:#dce2e7}
+.top{background:#fff;color:var(--navy);border-color:var(--gold);box-shadow:0 5px 15px rgba(23,50,77,.14)}
+.wa{width:52px;height:52px;right:20px;bottom:20px}
+.product-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 10px}
+.product-tools input{max-width:320px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border:1px solid #d7dfe5;border-radius:99px;background:#fff;color:var(--navy);font:600 .85rem Manrope,sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover,.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.image-panel{position:relative;min-height:300px;overflow:hidden;border-radius:9px;background:#e1e6e9}
+.image-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.image-panel:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(17,39,59,.65))}
+.image-panel span{position:absolute;z-index:1;left:18px;bottom:15px;color:#fff;font-size:.78rem}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.process-step{padding:22px;background:#fff;border:1px solid #e0e6ea;border-radius:8px}
+.process-step b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.1em;margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero .grid{grid-template-columns:1fr;gap:28px}
+  .hero-visual{min-height:300px}
+  nav{background:#fff;border-top:1px solid #e6eaed;box-shadow:0 12px 24px rgba(23,50,77,.12)}
+  .process-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .hero{padding:52px 0}
+  section{padding:52px 0}
+  .hero-visual{min-height:240px}
+  .intro-grid,.process-grid{grid-template-columns:1fr}
+  .product-tools input{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -113,7 +185,7 @@ const slugify=s=>s.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"");
 const PRODUCTS = Object.entries(CATS).flatMap(([cat,names])=>names.map(n=>({
   name:n,cat,slug:slugify(n),
   desc:"Cold forged "+n.toLowerCase()+" manufactured to customer requirements.",
-  image:"assets/images/"+slugify(n)+".jpg",
+  image:"",
   specs:null // e.g. "M3 to M8" once supplied by OM AUTOMATES
 })));
 const PAGES=[["","Home"],["about","About Us"],["products","Products"],["manufacturing","Manufacturing"],["quality","Quality"],["industries","Industries"],["contact","Contact Us"]];
@@ -151,15 +223,18 @@ const pending=t=>`<div class="note">${t} Details are being confirmed with the co
 /* ========= pages ========= */
 const R={
 "":()=>({t:"OM AUTOMATES | Cold Forging & Industrial Fastener Manufacturers in Hosur",d:"Cold forging and industrial fastener manufacturers in Hosur since 2013. Nuts, screws, bolts, rivets and custom manufacturing.",h:`
-<div class="hero"><div class="wrap grid"><div><span class="badge">Established in 2013</span><h1>Precision in Every Fastener.</h1>
-<p>Specialists in Cold Forging and Industrial Fastener Manufacturing Since 2013. OM AUTOMATES delivers industrial fastening solutions with a commitment to precision, product quality and reliable manufacturing.</p>
-<div class="btns"><a class="btn" href="#/products">Explore Our Products</a><a class="btn o" href="#/contact">Request a Quote</a></div></div><div class="lineup">${["Hex Nuts","Hex Bolts","Pan Head Screws","Rivets"].map(fig).join("")}</div></div></div>
-<section><div class="wrap"><h2>Your Manufacturing Partner for Precision Fasteners</h2>
-<p>OM AUTOMATES is a Hosur-based industrial manufacturing company specialising in cold forging and fastener manufacturing. We focus on serving watch manufacturers and component suppliers, and we accept custom requirements.</p></div></section>
+<div class="hero"><div class="wrap grid"><div><span class="badge">Precision manufacturing · Since 2013</span><h1>Fasteners made for the work that matters.</h1>
+<p>OM AUTOMATES manufactures cold forged fasteners and turned components for industrial customers. From standard parts to custom requirements, we help bring your specifications to life.</p>
+<div class="btns"><a class="btn" href="#/products">Explore Our Products</a><a class="btn o" href="#/contact">Talk to Our Team</a></div></div>
+<div class="hero-visual"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Engineer at work in an industrial manufacturing environment" fetchpriority="high"><div class="visual-caption"><strong>Built around your requirements</strong>Hosur, Tamil Nadu · Serving customers since 2013</div></div></div></div>
+<section><div class="wrap intro-grid"><div><h2>Your manufacturing partner for precision fasteners</h2>
+<p>Based in Hosur, OM AUTOMATES focuses on cold forging and industrial fastener manufacturing. We work with watch manufacturers and component suppliers, and welcome enquiries based on customer drawings or samples.</p>
+<p style="margin-top:18px"><a class="btn o" href="#/about">Get to know us</a></p></div>
+<div class="image-panel"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Representative industrial production line" loading="lazy"><span>Representative industrial imagery</span></div></div></section>
 <section class="alt"><div class="wrap"><h2>Featured Products</h2><div class="cards">${PRODUCTS.filter(p=>p.cat!=="Other Fasteners"||p.name==="Rivets").map(card).join("")}</div></div></section>
 <section><div class="wrap"><h2>Why Choose OM AUTOMATES?</h2><div class="list">
 ${["Established manufacturing business since 2013","Specialisation in cold forging","Wide range of industrial fasteners","Custom manufacturing capabilities","Focus on manufacturing precision","Serving watch manufacturers and component suppliers"].map(x=>`<div>${x}</div>`).join("")}</div></div></section>
-<section class="alt"><div class="wrap"><h2>Manufacturing Capabilities</h2><p>Cold forging shapes metal at room temperature into fasteners with consistent form.</p><p style="margin-top:14px"><a class="btn" href="#/manufacturing">See Manufacturing</a></p></div></section>
+<section class="alt"><div class="wrap"><div class="intro-grid"><div><h2>Manufacturing capabilities</h2><p>Cold forging forms metal at room temperature to create consistent fastener shapes. Our team works to customer requirements, with custom orders considered from drawings or sample parts.</p><p style="margin-top:18px"><a class="btn" href="#/manufacturing">See how we work</a></p></div><div class="image-panel"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Representative view of industrial machinery" loading="lazy"><span>Representative industrial imagery</span></div></div></div></section>
 <section><div class="wrap"><h2>Industries We Serve</h2><p>Our primary focus is watch manufacturers and component suppliers.</p><p style="margin-top:14px"><a class="btn" href="#/industries">View Industries</a></p></div></section>
 ${cta("Looking for Reliable Fastener Manufacturing?","Share your product requirements with our team. We welcome enquiries for standard and custom manufacturing requirements.")}`}),
 about:()=>({t:"About Us | OM AUTOMATES, Hosur",d:"Established in 2013, OM AUTOMATES is a cold forging and industrial fastener manufacturer in Hosur, Tamil Nadu.",h:`<section><div class="wrap">${head("About OM AUTOMATES")}
@@ -169,7 +244,8 @@ about:()=>({t:"About Us | OM AUTOMATES, Hosur",d:"Established in 2013, OM AUTOMA
 <h2 style="margin-top:40px">Mission</h2><p>To deliver reliable fastening solutions through precision manufacturing, consistent quality and customer-focused service.</p>
 <h2 style="margin-top:28px">Vision</h2><p>To build long-term partnerships with manufacturers and industrial customers through dependable manufacturing solutions.</p></div></section>${cta("Discuss your requirement","Tell us what you need manufactured.")}`}),
 products:()=>({t:"Products | Nuts, Screws, Bolts & Rivets Manufacturers in Hosur",d:"Weld nuts, hex nuts, screws, weld bolts, hex bolts, rivets and custom fasteners from OM AUTOMATES, Hosur.",h:`<section><div class="wrap">${head("Products","Browse our fastener range. Specifications are shared on request.")}
-${Object.entries(CATS).map(([c,n])=>`<h2 style="margin-top:40px">${c}</h2><div class="cards">${PRODUCTS.filter(p=>n.includes(p.name)).map(card).join("")}</div>`).join("")}</div></section>${cta("Need a custom fastener?","Send us your drawing or sample requirement.")}`}),
+<div class="product-tools"><input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products"><div class="chips" role="group" aria-label="Filter products by category"><button class="chip on" type="button" data-filter="All">All products</button>${Object.keys(CATS).map(c=>`<button class="chip" type="button" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>
+${Object.entries(CATS).map(([c,n])=>`<div class="product-category" data-category="${esc(c)}"><h2 style="margin-top:40px">${esc(c)}</h2><div class="cards">${PRODUCTS.filter(p=>n.includes(p.name)).map(card).join("")}</div></div>`).join("")}</div></section>${cta("Need a custom fastener?","Send us your drawing or sample requirement.")}`,after:initProductFilters}),
 manufacturing:()=>({t:"Manufacturing Capabilities | Cold Forging Hosur | OM AUTOMATES",d:"Cold forging and custom fastener manufacturing by OM AUTOMATES in Hosur, Tamil Nadu.",h:`<section><div class="wrap">${head("Manufacturing Capabilities")}
 <h2 style="margin-top:28px">Cold Forging Overview</h2><p>Cold forging forms metal into shape at room temperature using high-pressure dies. It suits high-volume, consistent fastener production with minimal material waste.</p>
 <h2 style="margin-top:28px">Manufacturing Process</h2>${pending("Process steps")}
@@ -218,6 +294,40 @@ function productPage(p){return{t:p.name+" | OM AUTOMATES",d:p.desc,h:`<section><
 ${p.specs?`<p><b>Specifications:</b> ${esc(p.specs)}</p>`:pending("Specifications")}
 <div class="btns" style="margin-top:20px"><a class="btn" href="#/contact?product=${encodeURIComponent(p.name)}">Request a Quote</a><a class="btn o" style="color:var(--navy)" href="#/contact?product=${encodeURIComponent(p.name)}">Custom Requirement</a><a class="btn o" style="color:var(--navy)" target="_blank" rel="noopener" href="${waLink(p.name)}">WhatsApp Enquiry</a></div></div></div></div></div></section>`}}
 
+function initProductFilters(){
+  const search=$("#productSearch"),buttons=[...document.querySelectorAll("[data-filter]")];
+  if(!search)return;
+  let active="All";
+  const update=()=>{
+    const term=search.value.trim().toLowerCase();
+    document.querySelectorAll(".product-category").forEach(section=>{
+      const categoryMatches=active==="All"||section.dataset.category===active;
+      let matches=0;
+      section.querySelectorAll(".card").forEach(item=>{
+        const visible=categoryMatches&&item.textContent.toLowerCase().includes(term);
+        item.hidden=!visible;
+        if(visible)matches++;
+      });
+      section.hidden=matches===0;
+    });
+  };
+  buttons.forEach(button=>button.addEventListener("click",()=>{
+    active=button.dataset.filter;
+    buttons.forEach(item=>item.classList.toggle("on",item===button));
+    update();
+  }));
+  search.addEventListener("input",update);
+}
+
+function revealContent(){
+  const items=document.querySelectorAll("#app section h2,#app .card,#app .image-panel,#app .process-step,#app .list div");
+  if(!("IntersectionObserver" in window)){items.forEach(item=>item.classList.add("visible"));return}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}
+  }),{threshold:.08});
+  items.forEach(item=>{item.classList.add("reveal");observer.observe(item)});
+}
+
 /* ========= router ========= */
 function route(){
   const [path,qs]=(location.hash.slice(2)||"").split("?");const q=new URLSearchParams(qs||"");
@@ -226,15 +336,15 @@ function route(){
   else pg=(R[a]||R[""])(q);
   document.title=pg.t;
   document.querySelector('meta[name=description]').content=pg.d;
-  $("#app").innerHTML=pg.h;pg.after&&pg.after();
+  $("#app").innerHTML=pg.h;pg.after&&pg.after();revealContent();
   document.querySelectorAll("#links a").forEach(l=>l.classList.toggle("on",l.dataset.k===a));
-  $("#nav").classList.remove("open");window.scrollTo(0,0);
+  $("#nav").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");window.scrollTo(0,0);
   $("#wa").href=waLink(b?(PRODUCTS.find(x=>x.slug===b)||{}).name:"");
 }
 $("#links").innerHTML=PAGES.map(([k,n])=>`<li><a data-k="${k}" href="#/${k}">${n}</a></li>`).join("");
 $("#fl").innerHTML=PAGES.map(([k,n])=>`<li><a href="#/${k}">${n}</a></li>`).join("");
 $("#fc").innerHTML=["Nuts","Screws","Bolts","Rivets","Industrial Fasteners"].map(n=>`<li><a href="#/products">${n}</a></li>`).join("");
-$("#bg").onclick=e=>{const o=$("#nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+$("#bg").onclick=e=>{const o=$("#nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o);e.currentTarget.setAttribute("aria-label",o?"Close menu":"Open menu")};
 addEventListener("hashchange",route);route();
 </script>
 </body>
