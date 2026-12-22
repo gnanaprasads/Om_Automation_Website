@@ -109,6 +109,8 @@ section h2:after{content:"";display:block;width:48px;height:3px;background:var(-
 .card .ph svg{max-width:190px;height:auto;filter:drop-shadow(0 9px 10px rgba(23,50,77,.13));transition:transform .3s ease}
 .card:hover .ph svg{transform:scale(1.045)}
 .card .ph small{z-index:2;background:rgba(255,255,255,.86);padding:3px 7px;border-radius:4px}
+.card .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.card .ph.has-photo>svg,.card .ph.has-photo small{opacity:0;pointer-events:none}
 .list div{border-left-color:var(--gold);background:#f7f8f9;padding:12px 14px;border-radius:0 5px 5px 0}
 .alt{background:#f6f7f8}
 .cta{background:#eaf0f3;color:var(--navy);border-top:1px solid #e0e7eb;border-bottom:1px solid #e0e7eb}
@@ -187,7 +189,7 @@ const slugify=s=>s.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"");
 const PRODUCTS = Object.entries(CATS).flatMap(([cat,names])=>names.map(n=>({
   name:n,cat,slug:slugify(n),
   desc:"Cold forged "+n.toLowerCase()+" manufactured to customer requirements.",
-  image:"",
+  image:"assets/images/products/"+slugify(n)+".jpg",
   specs:null // e.g. "M3 to M8" once supplied by OM AUTOMATES
 })));
 const PAGES=[["","Home"],["about","About Us"],["products","Products"],["manufacturing","Manufacturing"],["quality","Quality"],["industries","Industries"],["contact","Contact Us"]];
@@ -218,7 +220,7 @@ function fig(n){
  if(/Tapping/.test(n))return wrap(`<polygon points="88,90 112,90 112,160 100,184 88,160" fill="${F}" stroke="${S}" stroke-width="5"/>`+thr.replace(/y1="(\d+)"/g,(m,y)=>+y>150?'y1="0" opacity="0"':m)+hd("M58 90 Q58 50 100 50 Q142 50 142 90Z",`<path d="M100 60v22M89 71h22" stroke="${G}" stroke-width="5"/>`));
  return wrap(`<polygon points="100,28 152,58 152,122 100,152 48,122 48,58" fill="${F}" stroke="${S}" stroke-width="5"/><circle cx="100" cy="90" r="23" fill="#fff" stroke="${S}" stroke-width="5"/><path d="M70 166h60" stroke="${G}" stroke-width="5" stroke-linecap="round"/>`)
 }
-const ph=p=>`${fig(p.name)}<small>Product illustration</small>`;
+const ph=p=>`${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)} product photo" loading="lazy" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">`:""}${fig(p.name)}<small>Product illustration</small>`;
 const card=p=>`<article class="card"><div class="ph">${ph(p)}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="acts"><a class="btn o" style="color:var(--navy)" href="#/products/${p.slug}">View Details</a><a class="btn" href="#/contact?product=${encodeURIComponent(p.name)}">Enquire Now</a></div></div></article>`;
 const cta=(h,t)=>`<section class="cta"><div class="wrap"><h2>${h}</h2><p>${t}</p><a class="btn" href="#/contact">Request a Quote</a></div></section>`;
 const head=(t,s)=>`<div class="crumb"><a href="#/">Home</a> / ${esc(t)}</div><h1>${esc(t)}</h1>${s?`<p style="margin-top:12px">${s}</p>`:""}`;
