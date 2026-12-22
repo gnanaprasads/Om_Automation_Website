@@ -56,6 +56,13 @@ window.OM_PRODUCT_CATEGORIES = [
     ]
   },
   {
+    name: "Washers",
+    note: "All types of washers in all sizes.",
+    products: [
+      { name: "All Types of Washers", size: "All sizes", description: "We undertake all types of washers in all sizes for fastening applications. Share a drawing or sample to discuss the washer profile you need." }
+    ]
+  },
+  {
     name: "Different Types of Fasteners",
     note: "Customised as per your drawing.",
     products: [
