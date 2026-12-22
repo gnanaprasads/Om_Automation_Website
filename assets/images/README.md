@@ -1,67 +1,64 @@
-# OM AUTOMATES image uploads
+# OM AUTOMATES image assets
 
-Put images in this folder with the exact filenames below. The Home page uses
-the three key-product images as a manually controlled slider. Until those files
-are uploaded, it displays illustrative fastener drawings.
+The images currently uploaded to this folder were encoded as WebP files, even
+though some originally had `.jpg` or `.png` extensions. They have been renamed
+to `.webp` so static hosts send the correct image content type. Keep the
+`.webp` extension when replacing or adding files.
 
-## Home page images to upload
+## Home page
 
-| Filename | Used for | Suggested image |
-|---|---|---|
-| `key-products-screws-bolts.jpg` | Home key-products slide 1 | Screws, bolts and head profiles |
-| `key-products-nuts-tubular-washers.jpg` | Home key-products slide 2 | Nuts, tubular profiles and washer types |
-| `key-products-bushes.jpg` | Home key-products slide 3 | Bushes and turning components |
-| `company-photo.jpg` | Optional Home hero background | Company photo related to fastener manufacturing |
-| `om-automates-logo.png` | Optional header logo | OM AUTOMATES logo with a transparent background |
+| Filename | Used for |
+|---|---|
+| `om-automates-logo.webp` | Main header logo |
+| `key-products-screws-bolts.webp` | Key-products slide: screws, bolts and head profiles |
+| `key-products-nuts-tubular-washers.webp` | Key-products slide: nut, tubular profiles and washer types |
+| `key-products-bushes.webp` | Key-products slide: bushes and turning components |
 
-All five filenames above are configured in `index.html` already. Uploading the
-company photo and logo enables them automatically. If either is unavailable,
-the navy hero and text logo remain in use.
+These are already configured in `index.html`. The key-products images are
+shown fully, without cropping, and the slider arrows/dots sit below the image.
+A separate company background photo has not been uploaded. Set
+`CONFIG.companyPhoto` in `index.html` if you want to add one later.
 
-## Optional individual product photos
+## Product photos
 
-Product photos are optional. To use one, add its path to the `IMAGES` object in
-`index.html`, keyed by product slug, for example:
+The available product photos are configured in `CONFIG.IMAGES` in `index.html`.
+Each uses the product slug as its key, for example:
 
 ```js
 IMAGES: {
-  "hex-nuts": "assets/images/hex-nuts.jpg"
+  "hex-nuts": "assets/images/hex-nuts.webp"
 }
 ```
 
-Suggested filenames for product photos:
-
 | Filename | Product |
 |---|---|
-| `weld-nuts.jpg` | Weld Nuts |
-| `hex-nuts.jpg` | Hex Nuts |
-| `square-nuts.jpg` | Square Nuts |
-| `flange-nuts.jpg` | Flange Nuts |
-| `lock-nuts.jpg` | Lock Nuts |
-| `flat-end-screws.jpg` | Flat End Screws |
-| `weld-screws.jpg` | Weld Screws |
-| `pan-head-screws.jpg` | Pan Head Screws |
-| `hollow-screws.jpg` | Hollow Screws |
-| `phillips-head-screws.jpg` | Phillips Head Screws |
-| `button-head-screws.jpg` | Button Head Screws |
-| `tapping-screws.jpg` | Tapping Screws |
-| `truss-head-screws.jpg` | Truss Head Screws |
-| `combination-screws.jpg` | Combination Screws |
-| `hex-bolts.jpg` | Hex Bolts |
-| `other-bolts.jpg` | Other Bolts |
-| `weld-bolts.jpg` | Weld Bolts |
-| `bushes.jpg` | Bushes |
-| `turning-components.jpg` | Turning Components |
-| `pins.jpg` | Pins |
-| `studs.jpg` | Studs |
-| `spacers.jpg` | Spacers |
-| `head-rivets.jpg` | Head Rivets |
-| `snap-head-rivets.jpg` | Snap Head Rivets |
-| `blind-rivets.jpg` | Blind Rivets |
-| `tubular-rivets.jpg` | Tubular Rivets |
-| `washers.jpg` | All Types of Washers |
-| `custom-fasteners.jpg` | Custom Fasteners |
+| `weld-nuts.webp` | Weld Nuts |
+| `hex-nuts.webp` | Hex Nuts |
+| `square-nuts.webp` | Square Nuts |
+| `flange-nuts.webp` | Flange Nuts |
+| `lock-nuts.webp` | Lock Nuts |
+| `flat-end-screws.webp` | Flat End Screws |
+| `weld-screws.webp` | Weld Screws |
+| `pan-head-screws.webp` | Pan Head Screws |
+| `hollow-screws.webp` | Hollow Screws |
+| `phillips-head-screws.webp` | Phillips Head Screws |
+| `button-head-screws.webp` | Button Head Screws |
+| `tapping-screws.webp` | Tapping Screws |
+| `truss-head-screws.webp` | Truss Head Screws |
+| `combination-screws.webp` | Combination Screws |
+| `hex-bolts.webp` | Hex Bolts |
+| `other-bolts.webp` | Other Bolts |
+| `weld-bolts.webp` | Weld Bolts |
+| `bushes.webp` | Bushes |
+| `turning-components.webp` | Turning Components |
+| `pins.webp` | Pins |
+| `studs.webp` | Studs |
+| `spacers.webp` | Spacers |
+| `head-rivets.webp` | Head Rivets |
+| `snap-head-rivets.webp` | Snap Head Rivets |
+| `blind-rivets.webp` | Blind Rivets |
+| `tubular-rivets.webp` | Tubular Rivets |
+| `washers.webp` | All Types of Washers |
+| `custom-fasteners.webp` | Custom Fasteners |
 
-Use landscape JPGs when possible; 1200 x 900 pixels is a good starting size.
-The built-in illustrative drawing remains visible if an image is not configured
-or fails to load.
+Product drawings remain as a fallback if a photo is absent or fails to load.
