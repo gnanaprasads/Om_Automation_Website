@@ -1,4 +1,3 @@
-<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -107,6 +106,9 @@ section h2:after{content:"";display:block;width:48px;height:3px;background:var(-
 .card .ph{background:linear-gradient(135deg,#f3f5f6,#dfe5e9);aspect-ratio:4/3}
 .card .body{padding:20px}
 .card h3{margin-bottom:0}
+.card .ph svg{max-width:190px;height:auto;filter:drop-shadow(0 9px 10px rgba(23,50,77,.13));transition:transform .3s ease}
+.card:hover .ph svg{transform:scale(1.045)}
+.card .ph small{z-index:2;background:rgba(255,255,255,.86);padding:3px 7px;border-radius:4px}
 .list div{border-left-color:var(--gold);background:#f7f8f9;padding:12px 14px;border-radius:0 5px 5px 0}
 .alt{background:#f6f7f8}
 .cta{background:#eaf0f3;color:var(--navy);border-top:1px solid #e0e7eb;border-bottom:1px solid #e0e7eb}
@@ -195,12 +197,14 @@ const $=s=>document.querySelector(s);
 const waLink=p=>"https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(p?"Hello OM AUTOMATES, I would like to enquire about "+p+".":"Hello OM AUTOMATES, I would like to enquire about your industrial fastener manufacturing products.");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nut=`<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Illustrative hex nut drawing"><polygon points="100,12 178,56 178,144 100,188 22,144 22,56" fill="#C5CCD3" stroke="#D6A84B" stroke-width="4"/><polygon points="100,40 154,70 154,130 100,160 46,130 46,70" fill="#101D2D"/><circle cx="100" cy="100" r="32" fill="#C5CCD3" stroke="#D6A84B" stroke-width="3"/></svg>`;
-const S='#101D2D',F='#C5CCD3',G='#D6A84B';
-const wrap=b=>`<svg viewBox="0 0 200 200" width="100%" style="max-width:170px" role="img" aria-label="Illustrative fastener drawing">${b}</svg>`;
+const S='#17324d',F='url(#metal)',G='#bd8740';
+const wrap=b=>`<svg viewBox="0 0 200 200" width="100%" style="max-width:190px" role="img" aria-label="Illustrative fastener drawing"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafb"/><stop offset=".48" stop-color="#c5cfd7"/><stop offset="1" stop-color="#8797a5"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2f4"/></radialGradient></defs><circle cx="100" cy="100" r="90" fill="url(#halo)"/>${b}</svg>`;
 function fig(n){
  const thr=[...Array(8)].map((_,i)=>`<line x1="88" y1="${102+i*10}" x2="112" y2="${108+i*10}" stroke="${S}" stroke-width="3"/>`).join("");
  const shaft=`<rect x="88" y="90" width="24" height="92" fill="${F}" stroke="${S}" stroke-width="5"/>`+thr;
  const hd=(d,x="")=>`<path d="${d}" fill="${F}" stroke="${S}" stroke-width="5"/>${x}`;
+ if(/Different Types/.test(n))return wrap(`<g transform="translate(-13,-12) scale(.57)"><polygon points="100,30 152,60 152,120 100,150 48,120 48,60" fill="${F}" stroke="${S}" stroke-width="6"/><circle cx="100" cy="90" r="24" fill="#fff" stroke="${S}" stroke-width="5"/></g><g transform="translate(57,-10) scale(.53)"><rect x="88" y="90" width="24" height="92" fill="${F}" stroke="${S}" stroke-width="7"/>${hd("M56 90 Q56 50 100 50 Q144 50 144 90Z")}</g><g transform="translate(-10,65) scale(.5)"><rect x="88" y="90" width="24" height="92" fill="${F}" stroke="${S}" stroke-width="7"/>${hd("M58 90 Q58 50 100 50 Q142 50 142 90Z")}</g><g transform="translate(65,65) scale(.48)"><rect x="90" y="90" width="20" height="82" fill="${F}" stroke="${S}" stroke-width="7"/>${hd("M56 90 Q56 52 100 52 Q144 52 144 90Z")}</g>`);
+ if(/Weld Nuts/.test(n))return wrap(`<ellipse cx="100" cy="145" rx="62" ry="15" fill="${F}" stroke="${S}" stroke-width="5"/><polygon points="100,28 150,57 150,115 100,144 50,115 50,57" fill="${F}" stroke="${S}" stroke-width="5"/><circle cx="100" cy="86" r="23" fill="#fff" stroke="${S}" stroke-width="5"/><circle cx="57" cy="134" r="6" fill="${G}"/><circle cx="143" cy="134" r="6" fill="${G}"/>`);
  if(/Nut/.test(n)){const w=/Weld/.test(n)?[[100,24],[154,56],[154,116],[100,146],[46,116],[46,56]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="${G}"/>`).join(""):"";
   return wrap(`<polygon points="100,30 152,60 152,120 100,150 48,120 48,60" fill="${F}" stroke="${S}" stroke-width="5"/><circle cx="100" cy="90" r="24" fill="#fff" stroke="${S}" stroke-width="5"/>${w}`)}
  if(/Bolt/.test(n)){const w=/Weld/.test(n)?`<circle cx="70" cy="92" r="5" fill="${G}"/><circle cx="130" cy="92" r="5" fill="${G}"/>`:"";
@@ -212,9 +216,9 @@ function fig(n){
  if(/Phillips/.test(n))return wrap(shaft+hd("M58 90 Q58 50 100 50 Q142 50 142 90Z",`<path d="M100 60v22M89 71h22" stroke="${G}" stroke-width="5"/>`));
  if(/Combination/.test(n))return wrap(shaft+hd("M62 84 Q62 52 100 52 Q138 52 138 84Z",`<rect x="52" y="84" width="96" height="9" fill="${G}" stroke="${S}" stroke-width="4"/>`));
  if(/Tapping/.test(n))return wrap(`<polygon points="88,90 112,90 112,160 100,184 88,160" fill="${F}" stroke="${S}" stroke-width="5"/>`+thr.replace(/y1="(\d+)"/g,(m,y)=>+y>150?'y1="0" opacity="0"':m)+hd("M58 90 Q58 50 100 50 Q142 50 142 90Z",`<path d="M100 60v22M89 71h22" stroke="${G}" stroke-width="5"/>`));
- return fig("Hex Nuts")
+ return wrap(`<polygon points="100,28 152,58 152,122 100,152 48,122 48,58" fill="${F}" stroke="${S}" stroke-width="5"/><circle cx="100" cy="90" r="23" fill="#fff" stroke="${S}" stroke-width="5"/><path d="M70 166h60" stroke="${G}" stroke-width="5" stroke-linecap="round"/>`)
 }
-const ph=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)} manufactured by OM AUTOMATES" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${fig(p.name)}<small>Illustrative drawing</small>`:`${fig(p.name)}<small>Illustrative drawing</small>`;
+const ph=p=>`${fig(p.name)}<small>Product illustration</small>`;
 const card=p=>`<article class="card"><div class="ph">${ph(p)}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="acts"><a class="btn o" style="color:var(--navy)" href="#/products/${p.slug}">View Details</a><a class="btn" href="#/contact?product=${encodeURIComponent(p.name)}">Enquire Now</a></div></div></article>`;
 const cta=(h,t)=>`<section class="cta"><div class="wrap"><h2>${h}</h2><p>${t}</p><a class="btn" href="#/contact">Request a Quote</a></div></section>`;
 const head=(t,s)=>`<div class="crumb"><a href="#/">Home</a> / ${esc(t)}</div><h1>${esc(t)}</h1>${s?`<p style="margin-top:12px">${s}</p>`:""}`;
