@@ -1,8 +1,10 @@
 # OM AUTOMATES product images
 
-Add the real product photos to this folder using the exact filenames below.
-The webpage will use each photo automatically. Until a photo is added, the page
-shows the built-in fastener drawing as a fallback.
+Add real product photos to this folder using the exact filenames below. To show
+a photo, add its relative URL to the `IMAGES` object in `index.html`, keyed by
+the product slug (for example, `"hex-nuts": "assets/images/hex-nuts.jpg"`).
+Without a configured photo, or if an image fails to load, the page shows the
+built-in fastener drawing.
 
 | Filename | Product |
 |---|---|
